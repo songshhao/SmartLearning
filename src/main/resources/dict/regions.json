@@ -1,0 +1,86 @@
+{
+  "countries": [
+    {
+      "code": "CN",
+      "name": "中国"
+    }
+  ],
+  "provincesByCountry": {
+    "CN": [
+      {
+        "code": "BJ",
+        "name": "北京市"
+      },
+      {
+        "code": "SH",
+        "name": "上海市"
+      },
+      {
+        "code": "GD",
+        "name": "广东省"
+      }
+    ]
+  },
+  "citiesByProvince": {
+    "BJ": [
+      {
+        "code": "BJ-C",
+        "name": "北京市"
+      }
+    ],
+    "SH": [
+      {
+        "code": "SH-C",
+        "name": "上海市"
+      }
+    ],
+    "GD": [
+      {
+        "code": "GZ",
+        "name": "广州市"
+      },
+      {
+        "code": "SZ",
+        "name": "深圳市"
+      }
+    ]
+  },
+  "districtsByCity": {
+    "BJ-C": [
+      {
+        "code": "HD",
+        "name": "海淀区"
+      },
+      {
+        "code": "CY",
+        "name": "朝阳区"
+      }
+    ],
+    "SH-C": [
+      {
+        "code": "PD",
+        "name": "浦东新区"
+      },
+      {
+        "code": "MH",
+        "name": "闵行区"
+      }
+    ],
+    "SZ": [
+      {
+        "code": "NS",
+        "name": "南山区"
+      },
+      {
+        "code": "FT",
+        "name": "福田区"
+      }
+    ],
+    "GZ": [
+      {
+        "code": "TH",
+        "name": "天河区"
+      }
+    ]
+  }
+}

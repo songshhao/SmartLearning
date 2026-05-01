@@ -1,0 +1,205 @@
+erDiagram
+    USER {
+        BIGINT id PK
+        VARCHAR username UK
+        VARCHAR nickname
+        VARCHAR email
+        VARCHAR phone
+        TEXT avatar
+        TINYINT status
+        DATETIME create_time
+        DATETIME update_time
+    }
+
+    ROLE {
+        BIGINT id PK
+        VARCHAR code UK
+        VARCHAR name
+    }
+
+    USER_ROLE {
+        BIGINT id PK
+        BIGINT user_id FK
+        BIGINT role_id FK
+    }
+
+    USER_FOLLOW {
+        BIGINT id PK
+        BIGINT user_id FK
+        BIGINT follow_user_id FK
+        DATETIME create_time
+    }
+
+    USER_BLOCK {
+        BIGINT id PK
+        BIGINT user_id FK
+        BIGINT blocked_user_id FK
+        DATETIME create_time
+    }
+
+    POINT {
+        BIGINT id PK
+        BIGINT user_id FK
+        INT point
+        DATETIME update_time
+    }
+
+    ARTICLE {
+        BIGINT id PK
+        BIGINT user_id FK
+        VARCHAR title
+        MEDIUMTEXT content
+        VARCHAR cover
+        VARCHAR media_type
+        TEXT images_json
+        VARCHAR video_url
+        INT view_count
+        INT like_count
+        INT collect_count
+        INT share_count
+        VARCHAR summary_ai
+        DATETIME create_time
+    }
+
+    TAG {
+        BIGINT id PK
+        VARCHAR name UK
+    }
+
+    ARTICLE_TAG {
+        BIGINT id PK
+        BIGINT article_id FK
+        BIGINT tag_id FK
+    }
+
+    COMMENT {
+        BIGINT id PK
+        BIGINT article_id FK
+        BIGINT user_id FK
+        BIGINT parent_id
+        BIGINT reply_to_user_id
+        VARCHAR content
+        INT like_count
+        DATETIME create_time
+    }
+
+    COMMENT_LIKE {
+        BIGINT id PK
+        BIGINT comment_id FK
+        BIGINT user_id FK
+        DATETIME create_time
+    }
+
+    ARTICLE_LIKE {
+        BIGINT id PK
+        BIGINT article_id FK
+        BIGINT user_id FK
+        DATETIME create_time
+    }
+
+    ARTICLE_COLLECT {
+        BIGINT id PK
+        BIGINT article_id FK
+        BIGINT user_id FK
+        DATETIME create_time
+    }
+
+    ARTICLE_SHARE {
+        BIGINT id PK
+        BIGINT article_id FK
+        BIGINT user_id FK
+        VARCHAR channel
+        DATETIME create_time
+    }
+
+    USER_EVENT {
+        BIGINT id PK
+        BIGINT user_id FK
+        BIGINT article_id FK
+        VARCHAR event_type
+        INT duration_ms
+        DATETIME create_time
+    }
+
+    NOTIFICATION {
+        BIGINT id PK
+        BIGINT user_id FK
+        VARCHAR type
+        VARCHAR content
+        BIGINT actor_user_id
+        BIGINT article_id
+        BIGINT comment_id
+        TINYINT is_read
+        DATETIME create_time
+    }
+
+    GROUP_CHAT {
+        BIGINT id PK
+        VARCHAR name
+        BIGINT owner_id FK
+        DATETIME create_time
+    }
+
+    GROUP_MEMBER {
+        BIGINT id PK
+        BIGINT group_id FK
+        BIGINT user_id FK
+        BIGINT last_read_message_id
+        DATETIME create_time
+    }
+
+    GROUP_MESSAGE {
+        BIGINT id PK
+        BIGINT group_id FK
+        BIGINT sender_id FK
+        VARCHAR content
+        DATETIME create_time
+    }
+
+    PRIVATE_MESSAGE {
+        BIGINT id PK
+        BIGINT sender_id FK
+        BIGINT receiver_id FK
+        VARCHAR content
+        DATETIME create_time
+    }
+
+    USER ||--o{ USER_ROLE : "has role"
+    ROLE ||--o{ USER_ROLE : "granted to"
+    USER ||--|| POINT : "owns"
+
+    USER ||--o{ USER_FOLLOW : "follows"
+    USER ||--o{ USER_FOLLOW : "is followed"
+    USER ||--o{ USER_BLOCK : "blocks"
+    USER ||--o{ USER_BLOCK : "is blocked"
+
+    USER ||--o{ ARTICLE : "publishes"
+    ARTICLE ||--o{ ARTICLE_TAG : "binds"
+    TAG ||--o{ ARTICLE_TAG : "belongs to"
+
+    ARTICLE ||--o{ COMMENT : "has"
+    USER ||--o{ COMMENT : "writes"
+    COMMENT ||--o{ COMMENT_LIKE : "has"
+    USER ||--o{ COMMENT_LIKE : "likes"
+
+    ARTICLE ||--o{ ARTICLE_LIKE : "has"
+    USER ||--o{ ARTICLE_LIKE : "likes"
+    ARTICLE ||--o{ ARTICLE_COLLECT : "has"
+    USER ||--o{ ARTICLE_COLLECT : "collects"
+    ARTICLE ||--o{ ARTICLE_SHARE : "has"
+    USER ||--o{ ARTICLE_SHARE : "shares"
+
+    USER ||--o{ USER_EVENT : "triggers"
+    ARTICLE ||--o{ USER_EVENT : "records"
+
+    USER ||--o{ NOTIFICATION : "receives"
+    ARTICLE ||--o{ NOTIFICATION : "relates to"
+
+    USER ||--o{ GROUP_CHAT : "owns"
+    GROUP_CHAT ||--o{ GROUP_MEMBER : "contains"
+    USER ||--o{ GROUP_MEMBER : "joins"
+    GROUP_CHAT ||--o{ GROUP_MESSAGE : "contains"
+    USER ||--o{ GROUP_MESSAGE : "sends"
+
+    USER ||--o{ PRIVATE_MESSAGE : "sends"
+    USER ||--o{ PRIVATE_MESSAGE : "receives"

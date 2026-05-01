@@ -1,0 +1,7 @@
+/* 文件说明：base 样式文件，负责对应界面的外观与排版。 */
+
+@layer base {
+  body {
+    @apply bg-[var(--color-background-light)] dark:bg-[var(--color-background-dark)] font-[family-name:var(--font-display)] text-slate-900 dark:text-slate-100 antialiased;
+  }
+}

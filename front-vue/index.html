@@ -1,0 +1,35 @@
+<!-- 文件说明：Vite HTML 入口壳，挂载前端应用根节点。 -->
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/icons/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>%VITE_APP_TITLE%</title>
+  <style>
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+    }
+
+    #app {
+      height: 100%;
+    }
+  </style>
+  <script>
+    if (typeof global === 'undefined') {
+      window.global = window;
+    }
+  </script>
+</head>
+
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/%VITE_ENTRY%"></script>
+</body>
+
+</html>
+

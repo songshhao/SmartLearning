@@ -1,0 +1,12 @@
+/* 文件说明：theme 样式文件，负责对应界面的外观与排版。 */
+
+@theme {
+  --color-primary: #137fec;
+  --color-background-light: #f6f7f8;
+  --color-background-dark: #020617;
+  --color-sidebar-dark: #001529;
+  --color-sidebar-hover: #137fec;
+  --font-display: "Inter", sans-serif;
+  --font-data: "Fira Sans", sans-serif;
+  --font-code: "Fira Code", monospace;
+}

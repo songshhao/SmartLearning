@@ -1,0 +1,47 @@
+flowchart LR
+    A["用户登录平台"] --> B{"选择创作类型"}
+    B -->|文章| C["进入文章创作页"]
+    B -->|视频| D["进入视频发布页"]
+
+    C --> E["AI 辅助创作<br/>摘要 / 标题 / 润色"]
+    D --> F["上传视频、封面、标签"]
+    E --> G["提交发布"]
+    F --> G
+
+    G --> H["后端保存内容与标签"]
+    H --> I{"自动审核分数<br/>是否达阈值"}
+    I -->|是| J["内容自动公开"]
+    I -->|否| K["进入待审核队列"]
+
+    K --> L["管理员预览并审核"]
+    L -->|通过| J
+    L -->|驳回/删除| M["发送系统通知"]
+
+    J --> N["进入社区首页 / 关注动态 / 个人主页"]
+    N --> O["用户打开内容详情"]
+
+    O --> P["上报曝光、浏览、停留时长"]
+    O --> Q["点赞、评论、收藏、分享"]
+
+    P --> R["推荐服务综合排序<br/>兴趣标签 + 热度 + 新鲜度 + 浏览时长"]
+    Q --> R
+    Q --> S["生成互动提醒 / 系统通知"]
+
+    Q --> T{"是否转发"}
+    T -->|是| U["生成聊天分享卡片"]
+    T -->|否| V["继续停留当前详情页"]
+    U --> W["接收方点击卡片进入详情页"]
+    W --> O
+
+    R --> X["刷新社区首页推荐结果"]
+    S --> Y["消息中心实时更新"]
+
+    classDef primary fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:1.5px;
+    classDef accent fill:#ecfeff,stroke:#0891b2,color:#0f172a,stroke-width:1.5px;
+    classDef warn fill:#fef3c7,stroke:#d97706,color:#0f172a,stroke-width:1.5px;
+    classDef danger fill:#fee2e2,stroke:#dc2626,color:#0f172a,stroke-width:1.5px;
+
+    class A,C,D,E,F,G,H,J,N,O,P,Q,R,S,U,W,X,Y primary;
+    class B,T,V accent;
+    class I,K,L warn;
+    class M danger;

@@ -1,0 +1,33 @@
+flowchart LR
+    A["管理员进入 AI 模型配置页"] --> B["配置官网链接 / API Key / 请求地址 / 模型名称"]
+    B --> C["保存到系统配置"]
+    C --> D["运行时配置服务加载当前全局模型配置"]
+
+    D --> E["统一 AI 能力入口"]
+    E --> E1["文章创作<br/>摘要生成 / 标题优化 / 内容润色"]
+    E --> E2["AI 工具箱<br/>学习计划 / 学习卡片 / 练习题 / 速览整理"]
+    E --> E3["情绪档案<br/>文章内容情绪分析"]
+
+    E1 --> F["构造统一请求参数"]
+    E2 --> F
+    E3 --> F
+
+    F --> G["AI 适配服务"]
+    G --> H["按配置拼接 baseUrl / model / apiKey"]
+    H --> I["调用外部 OpenAI-Compatible 模型服务"]
+
+    I --> J["返回生成结果"]
+    J --> K["后端清洗与结构化处理"]
+    K --> L["前端展示结果 / 写回业务字段"]
+
+    B --> M["管理员可执行连通性测试"]
+    M --> N["发送测试请求验证配置是否可用"]
+    N --> O["返回成功 / 失败提示"]
+
+    classDef primary fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:1.5px;
+    classDef ai fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:1.5px;
+    classDef success fill:#dcfce7,stroke:#16a34a,color:#0f172a,stroke-width:1.5px;
+
+    class A,B,C,D,E,F,G,H,J,K,L,M,N,O primary;
+    class E1,E2,E3,I ai;
+    class success success;

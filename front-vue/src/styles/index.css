@@ -1,0 +1,10 @@
+/* 文件说明：index 样式文件，负责对应界面的外观与排版。 */
+
+@import './fonts.css';
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@import './theme.css';
+@import './app-theme.css';
+@import './base.css';
+@import './utilities.css';

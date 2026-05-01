@@ -1,0 +1,37 @@
+flowchart LR
+    U["用户端<br/>Vue 3 + Vite"] --> G["接口网关层<br/>HTTP / WebSocket"]
+    A["管理端<br/>Vue 3 + Vite"] --> G
+
+    G --> S["Spring Boot 后端服务"]
+
+    S --> SEC["认证鉴权层<br/>Spring Security + JWT"]
+    S --> ART["内容模块<br/>文章 / 视频 / 评论 / 标签"]
+    S --> SOC["社交模块<br/>点赞 / 收藏 / 关注 / 拉黑 / 通知"]
+    S --> MSG["消息模块<br/>私聊 / 群聊 / 已读 / 会话"]
+    S --> REC["推荐模块<br/>首页概览 / Feed 排序"]
+    S --> EMO["情绪模块<br/>分析 / 档案记录"]
+    S --> ADM["后台模块<br/>审核 / 用户 / 标签 / 系统设置 / 模型配置"]
+    S --> AI["AI 能力适配层<br/>统一模型配置 / 工具调用"]
+
+    ART --> DB["MySQL 数据库"]
+    SOC --> DB
+    MSG --> DB
+    REC --> DB
+    EMO --> DB
+    ADM --> DB
+    SEC --> DB
+
+    S --> FS["本地上传目录<br/>图片 / 视频 / 封面"]
+    MSG --> WS["WebSocket / STOMP 实时通道"]
+    SOC --> WS
+    AI --> MODEL["外部 AI 服务<br/>OpenAI Compatible / SiliconFlow"]
+
+    classDef front fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:1.5px;
+    classDef backend fill:#ecfeff,stroke:#0891b2,color:#0f172a,stroke-width:1.5px;
+    classDef infra fill:#f8fafc,stroke:#64748b,color:#0f172a,stroke-width:1.5px;
+    classDef ai fill:#ede9fe,stroke:#7c3aed,color:#0f172a,stroke-width:1.5px;
+
+    class U,A front;
+    class G,S,SEC,ART,SOC,MSG,REC,EMO,ADM backend;
+    class DB,FS,WS infra;
+    class AI,MODEL ai;

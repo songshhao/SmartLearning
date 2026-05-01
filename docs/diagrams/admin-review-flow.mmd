@@ -1,0 +1,35 @@
+flowchart LR
+    A["用户提交文章或视频"] --> B["后端保存内容"]
+    B --> C{"是否保存草稿"}
+    C -->|是| D["保存为草稿"]
+    C -->|否| E["进入审核判断"]
+
+    E --> F{"自动审核分数<br/>是否达到阈值"}
+    F -->|达到阈值| G["自动公开内容"]
+    F -->|未达到阈值| H["进入待审核队列"]
+
+    H --> I["管理端内容审核页拉取待审内容"]
+    I --> J["管理员点击预览"]
+    J --> K["查看文章详情式预览"]
+
+    K --> L{"审核操作"}
+    L -->|通过| M["更新状态为已公开"]
+    L -->|驳回| N["更新状态为驳回 / 待修改"]
+    L -->|删除| O["删除内容记录"]
+
+    M --> P["发送系统通知给作者"]
+    N --> P
+    O --> P
+
+    P --> Q["后台统计与未审核数量实时更新"]
+    P --> R["作者在消息中心收到提醒"]
+
+    classDef primary fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:1.5px;
+    classDef warn fill:#fef3c7,stroke:#d97706,color:#0f172a,stroke-width:1.5px;
+    classDef success fill:#dcfce7,stroke:#16a34a,color:#0f172a,stroke-width:1.5px;
+    classDef danger fill:#fee2e2,stroke:#dc2626,color:#0f172a,stroke-width:1.5px;
+
+    class A,B,D,E,H,I,J,K,P,Q,R primary;
+    class C,F,L warn;
+    class G,M success;
+    class N,O danger;

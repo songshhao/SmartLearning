@@ -1,0 +1,41 @@
+flowchart LR
+    A["用户打开消息中心"] --> B["建立 SockJS / STOMP 连接<br/>/ws/connect"]
+    B --> C["后端握手校验 JWT"]
+    C -->|通过| D["建立用户会话"]
+    C -->|失败| E["拒绝连接"]
+
+    D --> F["订阅消息通道"]
+    F --> F1["/user/queue/** 私聊"]
+    F --> F2["/topic/chat/{groupId} 群聊"]
+
+    G["发送方输入文字 / 图片 / 表情"] --> H["前端发送 STOMP 消息"]
+    H --> H1["/app/chat/private/{peerId}"]
+    H --> H2["/app/chat/group/{groupId}"]
+
+    H1 --> I["校验拉黑关系与权限"]
+    H2 --> J["校验群成员身份"]
+
+    I --> K["消息落库<br/>private_message"]
+    J --> L["消息落库<br/>group_message"]
+
+    K --> M["推送给接收方"]
+    L --> N["广播到群成员"]
+
+    M --> O["前端实时追加消息"]
+    N --> O
+
+    O --> P["更新会话列表与未读数"]
+    O --> Q["支持历史消息回看"]
+
+    R["用户阅读当前会话"] --> S["调用已读接口 / 更新已读状态"]
+    S --> T["刷新未读计数与会话状态"]
+
+    classDef primary fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:1.5px;
+    classDef channel fill:#ecfeff,stroke:#0891b2,color:#0f172a,stroke-width:1.5px;
+    classDef store fill:#fef3c7,stroke:#d97706,color:#0f172a,stroke-width:1.5px;
+    classDef danger fill:#fee2e2,stroke:#dc2626,color:#0f172a,stroke-width:1.5px;
+
+    class A,B,C,D,F,G,H,I,J,O,P,Q,R,S,T primary;
+    class F1,F2,H1,H2,M,N channel;
+    class K,L store;
+    class E danger;

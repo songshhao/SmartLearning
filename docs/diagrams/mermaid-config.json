@@ -1,0 +1,13 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "primaryColor": "#dbeafe",
+    "primaryTextColor": "#0f172a",
+    "primaryBorderColor": "#2563eb",
+    "lineColor": "#475569",
+    "secondaryColor": "#ecfeff",
+    "tertiaryColor": "#f8fafc",
+    "background": "#ffffff",
+    "fontFamily": "Microsoft YaHei, Segoe UI, Arial, sans-serif"
+  }
+}

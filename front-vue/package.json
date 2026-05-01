@@ -1,0 +1,46 @@
+{
+  "name": "front-vue",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode user --port 5173",
+    "dev:user": "vite --mode user --port 5173",
+    "dev:admin": "vite --mode admin --port 5174",
+    "build": "vite build --mode user",
+    "build:user": "vite build --mode user",
+    "build:admin": "vite build --mode admin",
+    "preview": "vite preview --port 4173",
+    "preview:admin": "vite preview --mode admin --port 4174",
+    "lint": "eslint src --ext .js,.vue",
+    "lint:fix": "eslint src --ext .js,.vue --fix"
+  },
+  "dependencies": {
+    "@stomp/stompjs": "^7.0.0",
+    "@tailwindcss/typography": "^0.5.19",
+    "axios": "^1.13.5",
+    "dompurify": "^3.3.1",
+    "html-to-image": "^1.11.13",
+    "lucide-vue-next": "^0.575.0",
+    "markdown-it": "^14.1.1",
+    "marked": "^17.0.3",
+    "medium-zoom": "^1.1.0",
+    "pinia": "^3.0.4",
+    "sockjs-client": "^1.6.1",
+    "vue": "^3.5.25",
+    "vue-router": "^5.0.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/postcss": "^4.2.1",
+    "@tailwindcss/vite": "^4.2.1",
+    "@vitejs/plugin-vue": "^6.0.2",
+    "autoprefixer": "^10.4.27",
+    "eslint": "^10.0.2",
+    "eslint-plugin-vue": "^10.8.0",
+    "globals": "^17.4.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.2.1",
+    "vite": "^7.3.1"
+  }
+}

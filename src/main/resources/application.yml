@@ -1,0 +1,97 @@
+spring:
+  application:
+    name: SmartLearning
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/SmartLC?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+  mail:
+    host: smtp.qq.com
+    port: 465
+    username:
+    password:
+    protocol: smtps
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+            required: true
+    default-encoding: UTF-8
+  servlet:
+    multipart:
+      max-file-size: 512MB
+      max-request-size: 512MB
+  web:
+    resources:
+      static-locations: classpath:/static/,file:uploads/
+
+server:
+  tomcat:
+    max-http-form-post-size: 512MB
+    max-swallow-size: 512MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  mapper-locations: classpath:/mapper/**/*.xml
+  type-aliases-package: com.smartlearing.smartlearning
+
+logging:
+  level:
+    root: INFO
+    com.smartlearing.smartlearning: INFO
+    org.mybatis: WARN
+    com.baomidou: WARN
+    org.springframework.jdbc: WARN
+    org.springframework.transaction: WARN
+    org.springframework.messaging.simp.broker: WARN
+    com.zaxxer.hikari: WARN
+    com.smartlearing.smartlearning.security.JwtAuthenticationFilter: WARN
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+jwt:
+  secret: SmartLC-Local-Dev-Secret-Key-Replace-In-Environment
+  issuer: SmartLearning
+  expire-minutes: 21600
+
+security:
+  password:
+    min-length: 8
+    require-uppercase: true
+    require-lowercase: true
+    require-digit: true
+    require-special: true
+    enforce-on-login: false
+
+admin:
+  active-user:
+    window-days: 30
+    score-threshold: 3
+    profile-update-score: 2
+    article-update-score: 3
+    comment-create-score: 1
+
+mail:
+  from:
+
+siliconflow:
+  base-url: https://api.siliconflow.cn/v1
+  model: Pro/zai-org/GLM-4.7
+  api-key:
+  request-timeout-seconds: 120
+  max-retry-count: 2
+  max-tokens: 1200

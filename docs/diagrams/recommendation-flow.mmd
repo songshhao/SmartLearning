@@ -1,0 +1,42 @@
+flowchart LR
+    A["用户进入社区首页"] --> B["请求首页概览<br/>GET /api/user/home/overview"]
+    A --> C["请求推荐 Feed<br/>GET /api/article/feed"]
+
+    B --> D["统一推荐链路"]
+    C --> D
+
+    D --> E["召回候选文章"]
+    E --> E1["公开内容"]
+    E --> E2["注入少量新发布内容"]
+    E --> E3["排除删除和不可见内容"]
+
+    D --> F["读取用户画像与行为"]
+    F --> F1["兴趣标签"]
+    F --> F2["点赞 / 收藏 / 评论 / 分享"]
+    F --> F3["浏览时长 durationMs"]
+    F --> F4["匿名用户走热度兜底"]
+
+    E --> G["候选集细排"]
+    F --> G
+
+    G --> H["综合排序分"]
+    H --> H1["兴趣相关性"]
+    H --> H2["互动热度"]
+    H --> H3["新鲜度衰减"]
+    H --> H4["浏览时长弱加权"]
+
+    H --> I["输出概览与文章流"]
+    I --> J["前端渲染首页推荐结果"]
+
+    J --> K["用户打开文章详情"]
+    K --> L["离开详情时上报浏览<br/>POST /api/article/{id}/view?durationMs="]
+    L --> M["记录 user_event 与 view_count"]
+    M --> N["反哺下一轮推荐排序"]
+
+    classDef primary fill:#dbeafe,stroke:#2563eb,color:#0f172a,stroke-width:1.5px;
+    classDef signal fill:#ecfeff,stroke:#0891b2,color:#0f172a,stroke-width:1.5px;
+    classDef result fill:#dcfce7,stroke:#16a34a,color:#0f172a,stroke-width:1.5px;
+
+    class A,B,C,D,E,G,H,I,J,K,L,M,N primary;
+    class E1,E2,E3,F,F1,F2,F3,F4,H1,H2,H3,H4 signal;
+    class result result;
